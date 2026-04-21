@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LearnSpark — Where Kids Love to Learn</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0F0E17;
+  --surface: #1A1828;
+  --surface2: #221F35;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #F2EFF8;
+  --muted: #9895A8;
+  --coral: #FF6B6B;
+  --coral-dim: rgba(255,107,107,0.15);
+  --gold: #FFD166;
+  --gold-dim: rgba(255,209,102,0.15);
+  --mint: #06D6A0;
+  --mint-dim: rgba(6,214,160,0.15);
+  --sky: #118AB2;
+  --sky-dim: rgba(17,138,178,0.15);
+  --lavender: #C77DFF;
+  --lavender-dim: rgba(199,125,255,0.15);
+  --rose: #FF9EC4;
+  --rose-dim: rgba(255,158,196,0.15);
+  --orange: #FF9F1C;
+  --orange-dim: rgba(255,159,28,0.15);
+  --r: 18px;
+  --r2: 26px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;cursor:default;}
+h1,h2,h3,h4{font-family:'Baloo 2',cursive;}
+
+/* ── CURSOR SPARKLE ── */
+.spark{position:fixed;pointer-events:none;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:0;z-index:9999;transform:translate(-50%,-50%);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--surface);}
+::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:3px;}
+
+/* ════════ NAV ════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:68px;
+  background:rgba(15,14,23,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+}
+.logo{font-family:'Baloo 2',cursive;font-size:1.65rem;font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer;}
+.logo .spark-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--coral),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+  box-shadow:0 4px 16px rgba(255,107,107,0.4);
+}
+.logo span{background:linear-gradient(90deg,var(--coral),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.xp-chip{
+  display:flex;align-items:center;gap:7px;
+  background:var(--gold-dim);border:1px solid rgba(255,209,102,0.3);
+  border-radius:50px;padding:7px 16px;
+  font-weight:600;font-size:.88rem;color:var(--gold);
+}
+.streak-chip{
+  display:flex;align-items:center;gap:6px;
+  background:var(--coral-dim);border:1px solid rgba(255,107,107,0.3);
+  border-radius:50px;padding:7px 14px;
+  font-weight:600;font-size:.88rem;color:var(--coral);
+}
+.nav-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--lavender),var(--sky));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;cursor:pointer;border:2px solid var(--border2);
+  transition:transform .2s,box-shadow .2s;
+}
+.nav-avatar:hover{transform:scale(1.08);box-shadow:0 0 0 4px rgba(199,125,255,0.2);}
+
+/* ════════ LAYOUT ════════ */
+.app{display:flex;min-height:100vh;padding-top:68px;}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:240px;min-width:240px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  padding:1.5rem 1rem;
+  display:flex;flex-direction:column;gap:4px;
+  position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;
+}
+.sb-section{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 12px;margin:1.2rem 0 6px;}
+.sb-item{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 14px;border-radius:14px;
+  font-weight:500;font-size:.9rem;color:var(--muted);
+  cursor:pointer;transition:all .18s;
+  border:1px solid transparent;
+}
+.sb-item:hover{background:var(--surface2);color:var(--text);}
+.sb-item.active{background:var(--coral-dim);color:var(--coral);border-color:rgba(255,107,107,0.25);font-weight:600;}
+.sb-icon{
+  width:32px;height:32px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;background:var(--surface2);
+  transition:background .18s;flex-shrink:0;
+}
+.sb-item.active .sb-icon{background:var(--coral-dim);}
+.sb-badge{margin-left:auto;background:var(--coral);color:#fff;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:50px;}
+
+/* grade chip in sidebar */
+.grade-chip{
+  margin:0 4px 6px;background:var(--surface2);border:1px solid var(--border2);
+  border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;
+}
+.grade-chip .gc-num{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:var(--gold);}
+.grade-chip .gc-text{font-size:.8rem;color:var(--muted);font-weight:500;}
+.grade-chip .gc-change{margin-left:auto;font-size:.72rem;color:var(--coral);font-weight:600;cursor:pointer;text-decoration:underline;}
+
+/* ── MAIN ── */
+main{flex:1;padding:2.5rem 2.5rem 4rem;overflow-y:auto;max-width:1200px;}
+
+/* ════════ PAGES ════════ */
+.page{display:none;animation:fadeUp .35s ease both;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ════════ HOME PAGE ════════ */
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:var(--r2);padding:3rem 3rem 2.5rem;
+  margin-bottom:2.5rem;
+}
+.hero-bg-circle{
+  position:absolute;border-radius:50%;pointer-events:none;
+}
+.hero-bg-circle.c1{width:320px;height:320px;background:radial-gradient(circle,rgba(255,107,107,0.18),transparent 70%);top:-80px;right:-80px;}
+.hero-bg-circle.c2{width:240px;height:240px;background:radial-gradient(circle,rgba(255,209,102,0.12),transparent 70%);bottom:-60px;left:30%;}
+.hero-greeting{font-size:.85rem;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem;}
+.hero h1{font-size:2.6rem;font-weight:800;line-height:1.2;margin-bottom:.8rem;}
+.hero h1 span{background:linear-gradient(90deg,var(--coral),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:var(--muted);font-size:1rem;max-width:480px;line-height:1.7;margin-bottom:1.8rem;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-float{position:absolute;right:3rem;top:50%;transform:translateY(-50%);}
+.float-orbs{position:relative;width:200px;height:200px;}
+.orb{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:floatOrb 3s ease-in-out infinite;}
+.orb.o1{width:80px;height:80px;background:linear-gradient(135deg,var(--coral),#FF8E8E);top:0;right:20px;animation-delay:0s;box-shadow:0 8px 32px rgba(255,107,107,0.35);}
+.orb.o2{width:65px;height:65px;background:linear-gradient(135deg,var(--gold),#FFB830);bottom:20px;left:0;animation-delay:.7s;box-shadow:0 8px 32px rgba(255,209,102,0.35);}
+.orb.o3{width:55px;height:55px;background:linear-gradient(135deg,var(--mint),#00C98B);top:60px;left:60px;animation-delay:1.4s;box-shadow:0 8px 32px rgba(6,214,160,0.35);}
+@keyframes floatOrb{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@media(max-width:800px){.hero-float{display:none;}}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:2.5rem;}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.3rem 1.2rem;
+  transition:border-color .2s,transform .2s;
+}
+.stat-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.stat-card .sc-label{font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;display:flex;align-items:center;gap:6px;}
+.stat-card .sc-val{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;line-height:1;}
+.stat-card .sc-sub{font-size:.78rem;color:var(--muted);margin-top:5px;}
+.stat-card.s-coral .sc-label::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);}
+.stat-card.s-gold .sc-label::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);}
+.stat-card.s-mint .sc-label::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);}
+.stat-card.s-lav .sc-label::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lavender);}
+
+/* GRADE SECTION */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+.section-title{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:700;display:flex;align-items:center;gap:8px;}
+.section-link{font-size:.82rem;color:var(--coral);font-weight:600;cursor:pointer;text-decoration:none;}
+.section-link:hover{text-decoration:underline;}
+
+.grade-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:2.5rem;}
+.grade-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--r2);padding:1.6rem 1rem 1.4rem;
+  text-align:center;cursor:pointer;
+  transition:all .22s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.grade-card::before{
+  content:'';position:absolute;inset:0;opacity:0;
+  transition:opacity .22s;border-radius:inherit;
+}
+.grade-card:hover{transform:translateY(-6px);}
+.grade-card:hover::before{opacity:1;}
+.grade-card.selected{transform:translateY(-6px);}
+.grade-card.selected::before{opacity:1;}
+.grade-card.selected{border-width:2px;}
+
+.grade-card[data-g="1"]::before{background:radial-gradient(circle at 50% 0,rgba(255,209,102,0.18),transparent 70%);}
+.grade-card[data-g="1"].selected,.grade-card[data-g="1"]:hover{border-color:var(--gold);}
+.grade-card[data-g="2"]::before{background:radial-gradient(circle at 50% 0,rgba(6,214,160,0.18),transparent 70%);}
+.grade-card[data-g="2"].selected,.grade-card[data-g="2"]:hover{border-color:var(--mint);}
+.grade-card[data-g="3"]::before{background:radial-gradient(circle at 50% 0,rgba(17,138,178,0.18),transparent 70%);}
+.grade-card[data-g="3"].selected,.grade-card[data-g="3"]:hover{border-color:var(--sky);}
+.grade-card[data-g="4"]::before{background:radial-gradient(circle at 50% 0,rgba(255,107,107,0.18),transparent 70%);}
+.grade-card[data-g="4"].selected,.grade-card[data-g="4"]:hover{border-color:var(--coral);}
+.grade-card[data-g="5"]::before{background:radial-gradient(circle at 50% 0,rgba(199,125,255,0.18),transparent 70%);}
+.grade-card[data-g="5"].selected,.grade-card[data-g="5"]:hover{border-color:var(--lavender);}
+
+.gc-emoji{font-size:2.8rem;margin-bottom:.5rem;display:block;}
+.gc-number{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;line-height:1;}
+.gc-tag{font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+.gc-count{font-size:.75rem;color:var(--muted);margin-top:8px;}
+
+/* SUBJECTS */
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px;margin-bottom:2.5rem;}
+.subj-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:1.5rem 1.2rem 1.3rem;
+  cursor:pointer;transition:all .22s;position:relative;overflow:hidden;
+}
+.subj-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r2) var(--r2) 0 0;
+  opacity:0;transition:opacity .2s;
+}
+.subj-card:hover{border-color:var(--border2);transform:translateY(-4px);}
+.subj-card:hover::after{opacity:1;}
+.subj-card.active{transform:translateY(-4px);}
+.subj-card.active::after{opacity:1;}
+.subj-card .subj-art{
+  width:54px;height:54px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;margin-bottom:1rem;
+  transition:transform .2s;
+}
+.subj-card:hover .subj-art{transform:scale(1.1) rotate(-5deg);}
+.subj-name{font-family:'Baloo 2',cursive;font-size:1.05rem;font-weight:700;margin-bottom:3px;}
+.subj-count{font-size:.75rem;color:var(--muted);font-weight:500;}
+.subj-progress-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:10px;overflow:hidden;}
+.subj-progress-fill{height:100%;border-radius:2px;transition:width .6s;}
+
+/* subject color theming */
+.subj-math::after{background:var(--gold);}
+.subj-math .subj-art{background:var(--gold-dim);color:var(--gold);}
+.subj-math.active,.subj-math:hover{border-color:rgba(255,209,102,0.35);}
+.subj-math .subj-progress-fill{background:var(--gold);}
+
+.subj-science::after{background:var(--mint);}
+.subj-science .subj-art{background:var(--mint-dim);color:var(--mint);}
+.subj-science.active,.subj-science:hover{border-color:rgba(6,214,160,0.35);}
+.subj-science .subj-progress-fill{background:var(--mint);}
+
+.subj-english::after{background:var(--sky);}
+.subj-english .subj-art{background:var(--sky-dim);color:var(--sky);}
+.subj-english.active,.subj-english:hover{border-color:rgba(17,138,178,0.35);}
+.subj-english .subj-progress-fill{background:var(--sky);}
+
+.subj-art::after{background:var(--rose);}
+.subj-art .subj-art-box{background:var(--rose-dim);color:var(--rose);}
+.subj-art.active,.subj-art:hover{border-color:rgba(255,158,196,0.35);}
+.subj-art .subj-progress-fill{background:var(--rose);}
+
+.subj-history::after{background:var(--orange);}
+.subj-history .subj-art{background:var(--orange-dim);color:var(--orange);}
+.subj-history.active,.subj-history:hover{border-color:rgba(255,159,28,0.35);}
+.subj-history .subj-progress-fill{background:var(--orange);}
+
+.subj-music::after{background:var(--lavender);}
+.subj-music .subj-art{background:var(--lavender-dim);color:var(--lavender);}
+.subj-music.active,.subj-music:hover{border-color:rgba(199,125,255,0.35);}
+.subj-music .subj-progress-fill{background:var(--lavender);}
+
+.subj-coding::after{background:var(--coral);}
+.subj-coding .subj-art{background:var(--coral-dim);color:var(--coral);}
+.subj-coding.active,.subj-coding:hover{border-color:rgba(255,107,107,0.35);}
+.subj-coding .subj-progress-fill{background:var(--coral);}
+
+/* ════════ LESSON PAGE ════════ */
+.lesson-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start;}
+@media(max-width:960px){.lesson-layout{grid-template-columns:1fr;}}
+
+/* lesson sidebar */
+.lesson-nav-panel{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);overflow:hidden;position:sticky;top:88px;
+}
+.lnp-header{
+  padding:1.2rem 1.4rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.lnp-subj-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+}
+.lnp-title{font-family:'Baloo 2',cursive;font-size:1rem;font-weight:700;}
+.lnp-grade{font-size:.72rem;color:var(--muted);margin-top:1px;}
+.lnp-list{max-height:70vh;overflow-y:auto;padding:.6rem;}
+
+.l-item{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 12px;border-radius:12px;cursor:pointer;
+  transition:all .16s;border:1px solid transparent;margin-bottom:3px;
+}
+.l-item:hover{background:var(--surface2);}
+.l-item.active{background:var(--coral-dim);border-color:rgba(255,107,107,0.25);}
+.l-num{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;flex-shrink:0;
+  color:var(--muted);transition:all .16s;
+}
+.l-item.active .l-num{background:var(--coral);color:#fff;}
+.l-item.done .l-num{background:var(--mint);color:#0F0E17;}
+.l-info{flex:1;min-width:0;}
+.l-name{font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.l-item.active .l-name{color:var(--coral);}
+.l-meta{font-size:.7rem;color:var(--muted);margin-top:2px;}
+.l-tag{font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:50px;white-space:nowrap;flex-shrink:0;}
+.tag-easy{background:var(--mint-dim);color:var(--mint);}
+.tag-med{background:var(--gold-dim);color:var(--gold);}
+.tag-hard{background:var(--coral-dim);color:var(--coral);}
+
+/* ── LESSON VIEWER ── */
+.lesson-viewer{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);min-height:500px;overflow:hidden;
+}
+.lv-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:500px;gap:1rem;
+}
+.lv-empty .e-icon{font-size:4rem;opacity:.3;}
+.lv-empty p{color:var(--muted);font-weight:500;}
+
+/* lesson viewer top bar */
+.lv-bar{
+  padding:1.2rem 1.8rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.lv-breadcrumb{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);}
+.lv-breadcrumb span{color:var(--text);font-weight:600;}
+.lv-controls{display:flex;align-items:center;gap:8px;}
+
+/* lesson steps */
+.lv-steps{display:flex;gap:6px;padding:1rem 1.8rem;border-bottom:1px solid var(--border);}
+.lv-step{
+  flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,0.1);
+  cursor:pointer;transition:background .2s;
+}
+.lv-step.done{background:var(--mint);}
+.lv-step.active{background:var(--coral);}
+
+/* lesson content area */
+.lv-content{padding:2rem 2.2rem 1.5rem;}
+.lv-content.quiz-mode{padding:1.8rem 2.2rem;}
+
+/* concept heading */
+.concept-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--coral);background:var(--coral-dim);
+  border-radius:50px;padding:4px 12px;margin-bottom:1rem;
+}
+.lesson-h1{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;margin-bottom:.6rem;line-height:1.3;}
+.lesson-lead{color:var(--muted);font-size:1rem;line-height:1.75;margin-bottom:1.6rem;}
+
+/* info cards */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.6rem;}
+.info-card{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.2rem;
+}
+.info-card .ic-top{display:flex;align-items:center;gap:8px;margin-bottom:.6rem;}
+.info-card .ic-icon{font-size:1.4rem;}
+.info-card .ic-title{font-weight:700;font-size:.88rem;}
+.info-card p{font-size:.85rem;color:var(--muted);line-height:1.65;}
+.info-card.highlight{background:var(--gold-dim);border-color:rgba(255,209,102,0.25);}
+.info-card.highlight .ic-title{color:var(--gold);}
+.info-card.highlight p{color:rgba(255,209,102,0.8);}
+
+/* callout box */
+.callout{
+  border-radius:var(--r);padding:1.2rem 1.4rem;margin:1.2rem 0;
+  display:flex;align-items:flex-start;gap:12px;
+  border-left:4px solid;
+}
+.callout.did-you-know{background:var(--sky-dim);border-color:var(--sky);}
+.callout.did-you-know .c-icon{color:var(--sky);font-size:1.3rem;}
+.callout.did-you-know .c-text{color:rgba(17,138,178,1);}
+.callout.remember{background:var(--gold-dim);border-color:var(--gold);}
+.callout.remember .c-icon{color:var(--gold);font-size:1.3rem;}
+.callout.remember .c-text{color:var(--gold);}
+.callout.try-it{background:var(--mint-dim);border-color:var(--mint);}
+.callout.try-it .c-icon{color:var(--mint);font-size:1.3rem;}
+.callout.try-it .c-text{color:var(--mint);}
+.callout.warning{background:var(--coral-dim);border-color:var(--coral);}
+.callout.warning .c-icon{color:var(--coral);font-size:1.3rem;}
+.callout.warning .c-text{color:var(--coral);}
+.callout .c-title{font-weight:700;font-size:.85rem;margin-bottom:3px;}
+.callout .c-body{font-size:.85rem;line-height:1.65;}
+
+/* visual example */
+.visual-example{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:var(--r);padding:1.4rem;margin:1.2rem 0;
+  text-align:center;
+}
+.ve-title{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;}
+.ve-display{font-family:'Baloo 2',cursive;font-size:1.8rem;color:var(--text);line-height:1.4;}
+.ve-sub{font-size:.82rem;color:var(--muted);margin-top:.4rem;}
+
+/* example row */
+.example-row{display:flex;gap:10px;flex-wrap:wrap;margin:1rem 0;}
+.ex-chip{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:10px;padding:8px 14px;
+  font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:700;
+  color:var(--text);
+}
+.ex-chip.result{background:var(--mint-dim);border-color:rgba(6,214,160,0.3);color:var(--mint);}
+
+/* lesson nav buttons */
+.lv-nav{
+  padding:1.2rem 2.2rem;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+
+/* ════════ QUIZ ════════ */
+.quiz-header{margin-bottom:1.5rem;}
+.quiz-progress-text{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:.5rem;}
+.quiz-progress-track{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;margin-bottom:1.5rem;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:3px;transition:width .4s;}
+.quiz-q{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:700;line-height:1.3;margin-bottom:1.4rem;}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.2rem;}
+.q-opt{
+  background:var(--surface2);border:1.5px solid var(--border2);
+  border-radius:14px;padding:14px 18px;
+  font-weight:600;font-size:.92rem;
+  cursor:pointer;transition:all .18s;text-align:left;
+  display:flex;align-items:center;gap:10px;
+  color:var(--text);
+}
+.q-opt .opt-letter{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;flex-shrink:0;
+  transition:all .18s;
+}
+.q-opt:hover{border-color:var(--border2);background:var(--surface);transform:translateX(3px);}
+.q-opt.correct{border-color:var(--mint);background:var(--mint-dim);color:var(--mint);}
+.q-opt.correct .opt-letter{background:var(--mint);color:#0F0E17;}
+.q-opt.wrong{border-color:var(--coral);background:var(--coral-dim);color:var(--coral);}
+.q-opt.wrong .opt-letter{background:var(--coral);color:#fff;}
+.q-opt.disabled{cursor:default;pointer-events:none;}
+.quiz-feedback{border-radius:14px;padding:14px 18px;font-weight:600;font-size:.9rem;margin-top:8px;display:none;}
+.quiz-feedback.show{display:flex;align-items:center;gap:10px;animation:fadeUp .25s ease both;}
+.quiz-feedback.pass{background:var(--mint-dim);color:var(--mint);border:1px solid rgba(6,214,160,0.25);}
+.quiz-feedback.fail{background:var(--coral-dim);color:var(--coral);border:1px solid rgba(255,107,107,0.25);}
+
+/* quiz result screen */
+.quiz-result-screen{text-align:center;padding:2.5rem 1rem;}
+.qrs-emoji{font-size:5rem;margin-bottom:1rem;display:block;}
+.qrs-score{font-family:'Baloo 2',cursive;font-size:3.5rem;font-weight:800;margin-bottom:.3rem;}
+.qrs-label{color:var(--muted);font-size:1rem;margin-bottom:1.8rem;}
+.qrs-badges{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:1.8rem;}
+.qrs-badge{
+  display:flex;align-items:center;gap:7px;
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:50px;padding:7px 16px;font-size:.85rem;font-weight:600;
+}
+
+/* ════════ BUTTONS ════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 20px;border-radius:50px;
+  font-family:'DM Sans',sans-serif;font-weight:600;font-size:.88rem;
+  cursor:pointer;border:none;transition:all .18s;
+  text-decoration:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--coral),#FF8E53);color:#fff;
+  box-shadow:0 4px 16px rgba(255,107,107,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(255,107,107,0.5);}
+.btn-primary:active{transform:scale(.97);}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border2);}
+.btn-secondary:hover{background:var(--border2);}
+.btn-mint{background:linear-gradient(135deg,var(--mint),#00C98B);color:#0F0E17;box-shadow:0 4px 16px rgba(6,214,160,0.3);}
+.btn-mint:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(6,214,160,0.45);}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2);}
+.btn-sm{padding:7px 15px;font-size:.8rem;}
+.btn-lg{padding:13px 28px;font-size:.97rem;}
+
+/* ════════ PROGRESS PAGE ════════ */
+.prog-hero{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:var(--r2);padding:2rem;margin-bottom:2rem;
+  display:flex;align-items:center;gap:2rem;
+}
+.prog-circle{
+  width:120px;height:120px;flex-shrink:0;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.prog-circle svg{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotate(-90deg);}
+.prog-circle-inner{text-align:center;}
+.prog-circle-inner .pct{font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;color:var(--coral);}
+.prog-circle-inner .plabel{font-size:.7rem;color:var(--muted);font-weight:500;}
+.prog-details{flex:1;}
+.prog-details h2{font-family:'Baloo 2',cursive;font-size:1.4rem;margin-bottom:.3rem;}
+.prog-details p{color:var(--muted);font-size:.9rem;line-height:1.6;}
+
+.subject-progress-list{display:flex;flex-direction:column;gap:12px;margin-bottom:2rem;}
+.sp-row{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.2rem 1.5rem;
+  display:flex;align-items:center;gap:1.2rem;
+}
+.sp-icon{font-size:1.6rem;width:42px;text-align:center;}
+.sp-info{flex:1;}
+.sp-name{font-weight:700;font-size:.92rem;margin-bottom:5px;}
+.sp-bar-wrap{height:6px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;}
+.sp-bar{height:100%;border-radius:3px;transition:width .8s;}
+.sp-stat{font-size:.78rem;color:var(--muted);margin-top:4px;}
+.sp-pct{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;flex-shrink:0;}
+
+/* ════════ BADGES PAGE ════════ */
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-bottom:2rem;}
+.badge-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:1.4rem 1rem;text-align:center;
+  transition:all .2s;
+}
+.badge-card.earned{border-color:rgba(255,209,102,0.4);background:var(--gold-dim);}
+.badge-card.earned:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(255,209,102,0.2);}
+.badge-card.locked{opacity:.35;filter:grayscale(.8);}
+.badge-card .b-icon{font-size:2.5rem;margin-bottom:.6rem;display:block;}
+.badge-card .b-name{font-weight:700;font-size:.82rem;margin-bottom:3px;}
+.badge-card.earned .b-name{color:var(--gold);}
+.badge-card .b-desc{font-size:.7rem;color:var(--muted);}
+
+/* ════════ TEACHER PAGE ════════ */
+.teacher-header{
+  background:linear-gradient(135deg,#1A1828,#221F35);
+  border:1px solid var(--border2);border-radius:var(--r2);
+  padding:1.8rem 2rem;margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.th-info h2{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;margin-bottom:.3rem;}
+.th-info p{color:var(--muted);font-size:.88rem;}
+.th-toggle{display:flex;align-items:center;gap:10px;}
+.toggle-switch{
+  width:52px;height:28px;border-radius:50px;background:var(--mint);
+  position:relative;cursor:pointer;border:none;transition:background .2s;
+  box-shadow:0 0 12px rgba(6,214,160,0.35);
+}
+.toggle-switch::after{
+  content:'';position:absolute;
+  width:22px;height:22px;border-radius:50%;background:#fff;
+  top:3px;left:27px;transition:left .2s;
+  box-shadow:0 1px 4px rgba(0,0,0,0.3);
+}
+.toggle-switch.off{background:rgba(255,255,255,0.1);box-shadow:none;}
+.toggle-switch.off::after{left:3px;}
+.toggle-label{font-weight:600;font-size:.85rem;color:var(--muted);}
+
+.teacher-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:2rem;}
+.ts-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.2rem;
+}
+.ts-val{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;line-height:1;margin-bottom:4px;}
+.ts-label{font-size:.75rem;color:var(--muted);font-weight:500;}
+
+.table-wrap{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);overflow:hidden;margin-bottom:2rem;
+}
+.t-head{
+  background:var(--surface2);
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+  padding:12px 1.5rem;
+  border-bottom:1px solid var(--border);
+}
+.t-head span{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+.t-row{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+  padding:14px 1.5rem;border-bottom:1px solid var(--border);
+  align-items:center;transition:background .15s;
+}
+.t-row:last-child{border-bottom:none;}
+.t-row:hover{background:var(--surface2);}
+.t-avatar{
+  width:32px;height:32px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;margin-right:10px;flex-shrink:0;
+}
+.t-name{font-weight:600;font-size:.88rem;display:flex;align-items:center;}
+.t-cell{font-size:.85rem;color:var(--muted);font-weight:500;}
+.status-pill{display:inline-flex;padding:3px 10px;border-radius:50px;font-size:.7rem;font-weight:700;}
+.st-active{background:var(--sky-dim);color:var(--sky);}
+.st-excellent{background:var(--mint-dim);color:var(--mint);}
+.st-help{background:var(--coral-dim);color:var(--coral);}
+.st-new{background:var(--lavender-dim);color:var(--lavender);}
+
+/* ════════ DAILY CHALLENGE ════════ */
+.daily-card{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:var(--r2);padding:1.6rem;margin-bottom:2.5rem;
+  display:flex;align-items:center;gap:1.5rem;
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:border-color .2s,transform .2s;
+}
+.daily-card::before{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:180px;height:180px;
+  background:radial-gradient(circle,rgba(255,209,102,0.12),transparent 70%);
+}
+.daily-card:hover{border-color:rgba(255,209,102,0.35);transform:translateY(-2px);}
+.dc-icon{
+  width:60px;height:60px;border-radius:18px;flex-shrink:0;
+  background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  border:1px solid rgba(255,209,102,0.3);
+}
+.dc-info h3{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:700;margin-bottom:3px;}
+.dc-info p{font-size:.83rem;color:var(--muted);}
+.dc-reward{margin-left:auto;text-align:center;}
+.dc-xp{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:var(--gold);}
+.dc-label{font-size:.68rem;color:var(--muted);font-weight:500;}
+
+/* ════════ LOADING ════════ */
+.loader-overlay{
+  position:fixed;inset:0;z-index:999;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  transition:opacity .4s;
+}
+.loader-logo{font-family:'Baloo 2',cursive;font-size:2.5rem;font-weight:800;}
+.loader-logo span{background:linear-gradient(90deg,var(--coral),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.loader-bar-wrap{width:200px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.loader-bar{height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:2px;animation:loadAnim 1.2s ease forwards;}
+@keyframes loadAnim{from{width:0}to{width:100%}}
+.loader-msg{font-size:.85rem;color:var(--muted);font-weight:500;}
+
+/* ════════ MISC ════════ */
+.empty-state{text-align:center;padding:4rem 2rem;}
+.empty-state .es-icon{font-size:4rem;opacity:.25;margin-bottom:1rem;}
+.empty-state p{color:var(--muted);font-size:1rem;}
+
+@media(max-width:700px){
+  .sidebar{display:none;}
+  main{padding:1.2rem;}
+  .grade-row{grid-template-columns:repeat(3,1fr);}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .quiz-opts{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader-overlay" id="loader">
+  <div class="loader-logo">Learn<span>Spark</span> ✨</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-msg">Preparing your learning space...</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="goPage('home')">
+    <div class="spark-icon">✨</div>
+    Learn<span>Spark</span>
+  </div>
+  <div class="nav-right">
+    <div class="streak-chip">🔥 <span id="streak-val">5</span> day streak</div>
+    <div class="xp-chip">⭐ <span id="nav-xp">240</span> XP</div>
+    <div class="nav-avatar" title="Profile">😊</div>
+  </div>
+</nav>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div id="grade-sidebar-chip" style="display:none;">
+      <div class="grade-chip">
+        <div class="gc-num" id="sb-grade">3</div>
+        <div class="gc-text">Grade<br>Selected</div>
+        <div class="gc-change" onclick="goPage('home')">Change</div>
+      </div>
+    </div>
+    <div class="sb-section">Navigate</div>
+    <div class="sb-item active" data-page="home" onclick="nav(this,'home')">
+      <div class="sb-icon">🏠</div> Home
+    </div>
+    <div class="sb-item" data-page="lessons" onclick="nav(this,'lessons')">
+      <div class="sb-icon">📚</div> Lessons
+      <span class="sb-badge" id="sb-lessons-badge">7</span>
+    </div>
+    <div class="sb-item" data-page="progress" onclick="nav(this,'progress')">
+      <div class="sb-icon">📊</div> My Progress
+    </div>
+    <div class="sb-item" data-page="badges" onclick="nav(this,'badges')">
+      <div class="sb-icon">🏆</div> Badges
+    </div>
+    <div class="sb-section">Classroom</div>
+    <div class="sb-item" data-page="teacher" onclick="nav(this,'teacher')">
+      <div class="sb-icon">👩‍🏫</div> Teacher View
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- ══ HOME ══ -->
+    <div class="page active" id="page-home">
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-bg-circle c1"></div>
+        <div class="hero-bg-circle c2"></div>
+        <div>
+          <div class="hero-greeting">👋 Welcome back, Superstar!</div>
+          <h1>Learning is<br><span>Your Superpower</span></h1>
+          <p>Pick your grade, choose a subject, and unlock lessons that make you smarter every single day.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="document.getElementById('grade-section').scrollIntoView({behavior:'smooth'})">🚀 Start Learning</button>
+            <button class="btn btn-ghost btn-lg" onclick="nav(document.querySelector('[data-page=progress]'),'progress')">📊 My Progress</button>
+          </div>
+        </div>
+        <div class="hero-float">
+          <div class="float-orbs">
+            <div class="orb o1">🚀</div>
+            <div class="orb o2">⭐</div>
+            <div class="orb o3">💡</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-card s-coral">
+          <div class="sc-label">Lessons Done</div>
+          <div class="sc-val" style="color:var(--coral)">7</div>
+          <div class="sc-sub">of 36 total</div>
+        </div>
+        <div class="stat-card s-gold">
+          <div class="sc-label">Quiz Accuracy</div>
+          <div class="sc-val" style="color:var(--gold)">85%</div>
+          <div class="sc-sub">above average!</div>
+        </div>
+        <div class="stat-card s-mint">
+          <div class="sc-label">Total XP</div>
+          <div class="sc-val" style="color:var(--mint)" id="home-xp">240</div>
+          <div class="sc-sub">keep going!</div>
+        </div>
+        <div class="stat-card s-lav">
+          <div class="sc-label">Streak</div>
+          <div class="sc-val" style="color:var(--lavender)">5 🔥</div>
+          <div class="sc-sub">days in a row</div>
+        </div>
+      </div>
+
+      <!-- DAILY CHALLENGE -->
+      <div class="daily-card" onclick="openChallenge()">
+        <div class="dc-icon">⚡</div>
+        <div class="dc-info">
+          <h3>Daily Challenge</h3>
+          <p>Answer 5 questions from mixed subjects to earn bonus XP!</p>
+        </div>
+        <div class="dc-reward">
+          <div class="dc-xp">+50 ⭐</div>
+          <div class="dc-label">Bonus XP</div>
+        </div>
+      </div>
+
+      <!-- GRADE PICKER -->
+      <div id="grade-section">
+        <div class="section-header">
+          <div class="section-title">🎒 Choose Your Grade</div>
+        </div>
+        <div class="grade-row" id="grade-row">
+          <div class="grade-card" data-g="1" onclick="selectGrade(1,this)">
+            <span class="gc-emoji">🌱</span>
+            <div class="gc-number" style="color:var(--gold)">1st</div>
+            <div class="gc-tag">Standard</div>
+            <div class="gc-count">8 lessons</div>
+          </div>
+          <div class="grade-card" data-g="2" onclick="selectGrade(2,this)">
+            <span class="gc-emoji">🌿</span>
+            <div class="gc-number" style="color:var(--mint)">2nd</div>
+            <div class="gc-tag">Standard</div>
+            <div class="gc-count">10 lessons</div>
+          </div>
+          <div class="grade-card" data-g="3" onclick="selectGrade(3,this)">
+            <span class="gc-emoji">🌳</span>
+            <div class="gc-number" style="color:var(--sky)">3rd</div>
+            <div class="gc-tag">Standard</div>
+            <div class="gc-count">14 lessons</div>
+          </div>
+          <div class="grade-card" data-g="4" onclick="selectGrade(4,this)">
+            <span class="gc-emoji">⭐</span>
+            <div class="gc-number" style="color:var(--coral)">4th</div>
+            <div class="gc-tag">Standard</div>
+            <div class="gc-count">12 lessons</div>
+          </div>
+          <div class="grade-card" data-g="5" onclick="selectGrade(5,this)">
+            <span class="gc-emoji">🚀</span>
+            <div class="gc-number" style="color:var(--lavender)">5th</div>
+            <div class="gc-tag">Standard</div>
+            <div class="gc-count">16 lessons</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBJECTS -->
+      <div id="subjects-section" style="display:none;">
+        <div class="section-header">
+          <div class="section-title">📖 Choose a Subject</div>
+          <span class="section-link" onclick="scrollTo(0,0)">↑ Change grade</span>
+        </div>
+        <div class="subject-grid" id="subject-grid"></div>
+      </div>
+    </div>
+
+    <!-- ══ LESSONS ══ -->
+    <div class="page" id="page-lessons">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <div class="section-title" id="lesson-page-title">📚 Lessons</div>
+        <button class="btn btn-ghost btn-sm" onclick="nav(document.querySelector('[data-page=home]'),'home')">← Back to Subjects</button>
+      </div>
+      <div class="lesson-layout">
+        <div class="lesson-nav-panel">
+          <div class="lnp-header">
+            <div class="lnp-subj-icon" id="lnp-icon">🔢</div>
+            <div>
+              <div class="lnp-title" id="lnp-name">Math</div>
+              <div class="lnp-grade" id="lnp-grade">Grade 3</div>
+            </div>
+          </div>
+          <div class="lnp-list" id="lesson-list"></div>
+        </div>
+        <div class="lesson-viewer" id="lesson-viewer">
+          <div class="lv-empty">
+            <div class="e-icon">📖</div>
+            <p>Select a lesson from the left to begin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PROGRESS ══ -->
+    <div class="page" id="page-progress">
+      <div class="section-title" style="margin-bottom:1.5rem;">📊 My Learning Progress</div>
+      <div class="prog-hero">
+        <div class="prog-circle">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#prog-grad)" stroke-width="10"
+              stroke-dasharray="314" stroke-dashoffset="222" stroke-linecap="round"/>
+            <defs><linearGradient id="prog-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FF6B6B"/><stop offset="100%" stop-color="#FFD166"/>
+            </linearGradient></defs>
+          </svg>
+          <div class="prog-circle-inner">
+            <div class="pct">29%</div>
+            <div class="plabel">overall</div>
+          </div>
+        </div>
+        <div class="prog-details">
+          <h2>You're making great progress! 🎉</h2>
+          <p>You've completed 7 out of 24 unlocked lessons. Keep up your daily streak and you'll unlock all subjects this week!</p>
+          <div style="margin-top:1rem;display:flex;gap:10px;flex-wrap:wrap;">
+            <span style="background:var(--coral-dim);color:var(--coral);padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:600;border:1px solid rgba(255,107,107,0.25)">🔥 5 Day Streak</span>
+            <span style="background:var(--gold-dim);color:var(--gold);padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:600;border:1px solid rgba(255,209,102,0.25)">⭐ 240 XP</span>
+            <span style="background:var(--mint-dim);color:var(--mint);padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:600;border:1px solid rgba(6,214,160,0.25)">✅ 85% Quiz Avg</span>
+          </div>
+        </div>
+      </div>
+      <div class="section-title" style="font-size:1.1rem;margin-bottom:1rem;">Subject Breakdown</div>
+      <div class="subject-progress-list" id="subject-prog-list"></div>
+    </div>
+
+    <!-- ══ BADGES ══ -->
+    <div class="page" id="page-badges">
+      <div class="section-title" style="margin-bottom:.5rem;">🏆 Achievement Badges</div>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.8rem;">Complete lessons and quizzes to earn badges. Collect them all!</p>
+      <div class="badges-grid" id="badges-grid"></div>
+    </div>
+
+    <!-- ══ TEACHER ══ -->
+    <div class="page" id="page-teacher">
+      <div class="teacher-header">
+        <div class="th-info">
+          <h2>👩‍🏫 Teacher Dashboard</h2>
+          <p>Monitor student progress, quiz performance, and engagement</p>
+        </div>
+        <div class="th-toggle">
+          <span class="toggle-label">Teacher Mode</span>
+          <button class="toggle-switch" onclick="this.classList.toggle('off')"></button>
+        </div>
+      </div>
+      <div class="teacher-stats">
+        <div class="ts-card"><div class="ts-val" style="color:var(--coral)">24</div><div class="ts-label">Total Students</div></div>
+        <div class="ts-card"><div class="ts-val" style="color:var(--mint)">18</div><div class="ts-label">Active Today</div></div>
+        <div class="ts-card"><div class="ts-val" style="color:var(--gold)">78%</div><div class="ts-label">Avg Quiz Score</div></div>
+        <div class="ts-card"><div class="ts-val" style="color:var(--lavender)">142</div><div class="ts-label">Lessons Completed</div></div>
+      </div>
+      <div class="section-title" style="font-size:1.1rem;margin-bottom:1rem;">Student Roster</div>
+      <div class="table-wrap">
+        <div class="t-head">
+          <span>Student</span><span>Grade</span><span>Lessons</span><span>XP</span><span>Status</span>
+        </div>
+        <div id="student-rows"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ═══ DATA ═══
+const SUBJECTS_DATA = {
+  math:    { name:'Math',    icon:'🔢', cls:'subj-math',    color:'var(--gold)',     lightColor:'var(--gold-dim)',    lessons:4, done:2 },
+  science: { name:'Science', icon:'🔬', cls:'subj-science', color:'var(--mint)',     lightColor:'var(--mint-dim)',    lessons:3, done:1 },
+  english: { name:'English', icon:'📖', cls:'subj-english', color:'var(--sky)',      lightColor:'var(--sky-dim)',     lessons:4, done:2 },
+  art:     { name:'Art',     icon:'🎨', cls:'subj-art',     color:'var(--rose)',     lightColor:'var(--rose-dim)',    lessons:2, done:0 },
+  history: { name:'History', icon:'🏛️', cls:'subj-history', color:'var(--orange)',   lightColor:'var(--orange-dim)',  lessons:3, done:1 },
+  music:   { name:'Music',   icon:'🎵', cls:'subj-music',   color:'var(--lavender)', lightColor:'var(--lavender-dim)',lessons:2, done:0 },
+  coding:  { name:'Coding',  icon:'💻', cls:'subj-coding',  color:'var(--coral)',    lightColor:'var(--coral-dim)',   lessons:3, done:1 }
+};
+
+const LESSONS = {
+  math:{
+    1:[
+      {id:'m1g1a', title:'Counting to 20', mins:6, diff:'easy', done:true, steps:['intro','concepts','practice','quiz']},
+      {id:'m1g1b', title:'Adding Numbers', mins:8, diff:'easy', done:true, steps:['intro','concepts','practice','quiz']},
+      {id:'m1g1c', title:'Subtracting', mins:9, diff:'med', done:false, steps:['intro','concepts','practice','quiz']},
+      {id:'m1g1d', title:'Shapes & Patterns', mins:7, diff:'easy', done:false, steps:['intro','concepts','practice','quiz']},
+    ],
+    3:[
+      {id:'m3a', title:'Multiplication Tables', mins:14, diff:'med', done:true, steps:['intro','concepts','practice','quiz']},
+      {id:'m3b', title:'Long Division', mins:18, diff:'hard', done:false, steps:['intro','concepts','practice','quiz']},
+      {id:'m3c', title:'Fractions: Part of a Whole', mins:15, diff:'med', done:false, steps:['intro','concepts','practice','quiz']},
+    ],
+    5:[
+      {id:'m5a', title:'Algebra Basics', mins:20, diff:'hard', done:false, steps:['intro','concepts','practice','quiz']},
+      {id:'m5b', title:'Percentages', mins:16, diff:'med', done:false, steps:['intro','concepts','practice','quiz']},
+    ]
+  },
+  science:{
+    1:[
+      {id:'s1a', title:'Plants & Animals', mins:7, diff:'easy', done:false, steps:['intro','concepts','practice','quiz']},
+      {id:'s1b', title:'Water Cycle', mins:8, diff:'easy', done:false, steps:['intro','concepts','practice','quiz']},
+    ],
+    3:[
+      {id:'s3a', title:'The Solar System', mins:14, diff:'med', done:true, steps:['intro','concepts','practice','quiz']},
+      {id:'s3b', title:'Food Chains', mins:12, diff:'med', done:false, steps:['intro','concepts','practice','quiz']},
+      {id:'s3c', title:'States of Matter', mins:13, diff:'med', done:false, steps:['intro','concepts','practice','quiz']},
+    ]
+  },
+  english:{
+    1:[
+      {id:'e1a', title:'Alphabet & Phonics', mins:8, diff:'easy', done:false, steps:['intro','concepts','practice','quiz']},
+    ],
+    3:[
+      {id:'e3a', title:'Nouns, Verbs & Adjectives', mins:12, diff:'med', done:true, steps:['intro','concepts','practice','quiz']},
+      {id:'e3b', title:'Reading Comprehension', mins:16, diff:'med', done:false, steps:['intro','concepts','practice','quiz']},
+      {id:'e3c', title:'Writing a Paragraph', mins:18, diff:'hard', done:false, steps:['intro','concepts','practice','quiz']},
+    ]
+  }
+};
+
+const LESSON_CONTENT = {
+  'm3a':{
+    title:'Multiplication Tables',
+    subject:'Math', subjectColor:'var(--gold)',
+    steps:[
+      {
+        type:'learn',
+        label:'What is Multiplication?',
+        html:`
+          <div class="concept-label">💡 Core Concept</div>
+          <h2 class="lesson-h1">Multiplication = Fast Addition</h2>
+          <p class="lesson-lead">Instead of adding the same number over and over again, multiplication lets us find the total much faster using a simple formula.</p>
+          <div class="info-grid">
+            <div class="info-card highlight">
+              <div class="ic-top"><span class="ic-icon">⚡</span><span class="ic-title">The Idea</span></div>
+              <p>3 groups of 4 = 3 × 4 = 12. Faster than 4 + 4 + 4 = 12!</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-top"><span class="ic-icon">🏷️</span><span class="ic-title">Vocabulary</span></div>
+              <p>In <strong>3 × 4 = 12</strong>: the numbers 3 and 4 are called <em>factors</em>, and 12 is the <em>product</em>.</p>
+            </div>
+          </div>
+          <div class="callout did-you-know">
+            <div class="c-icon">💧</div>
+            <div><div class="c-title">Did You Know?</div><div class="c-body">The word "multiply" comes from the Latin word <em>multiplicare</em>, meaning "many folds"!</div></div>
+          </div>`
+      },
+      {
+        type:'learn',
+        label:'Multiplication Table of 3',
+        html:`
+          <div class="concept-label">📋 Times Table</div>
+          <h2 class="lesson-h1">Let's Learn the 3× Table</h2>
+          <p class="lesson-lead">Each row below shows a multiplication fact. Read each one aloud as you go — hearing it helps your brain remember it!</p>
+          <div class="visual-example">
+            <div class="ve-title">3 × Table</div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:400px;margin:0 auto;">
+              ${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div style="background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px 4px;text-align:center;"><div style="font-size:.72rem;color:var(--muted)">3 × ${n}</div><div style="font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;color:var(--gold)">${3*n}</div></div>`).join('')}
+            </div>
+          </div>
+          <div class="callout remember">
+            <div class="c-icon">🧠</div>
+            <div><div class="c-title">Memory Trick</div><div class="c-body">For the 3× table, look at the pattern of last digits: 3, 6, 9, 2, 5, 8, 1, 4, 7, 0 — they cycle through every 10 steps!</div></div>
+          </div>`
+      },
+      {
+        type:'learn',
+        label:'Practice with Visuals',
+        html:`
+          <div class="concept-label">🎯 Practise Time</div>
+          <h2 class="lesson-h1">See It, Say It, Know It</h2>
+          <p class="lesson-lead">Look at these examples and make sure you understand WHY they work, not just what the answer is.</p>
+          <div class="visual-example">
+            <div class="ve-title">4 × 3 visualised</div>
+            <div style="display:flex;gap:12px;justify-content:center;margin:8px 0;">
+              ${[1,2,3,4].map(()=>`<div style="display:flex;flex-direction:column;gap:6px;">${[1,2,3].map(()=>`<div style="width:28px;height:28px;border-radius:8px;background:var(--gold-dim);border:1px solid rgba(255,209,102,0.4);display:flex;align-items:center;justify-content:center;font-size:1rem;">⭐</div>`).join('')}</div>`).join('')}
+            </div>
+            <div class="ve-sub">4 groups of 3 stars = 12 stars total</div>
+          </div>
+          <div class="example-row">
+            <div class="ex-chip">5 × 6</div>
+            <div class="ex-chip" style="color:var(--muted)">=</div>
+            <div class="ex-chip result">30</div>
+            <div class="ex-chip" style="margin-left:8px">7 × 4</div>
+            <div class="ex-chip" style="color:var(--muted)">=</div>
+            <div class="ex-chip result">28</div>
+          </div>
+          <div class="callout try-it">
+            <div class="c-icon">✏️</div>
+            <div><div class="c-title">Try It!</div><div class="c-body">On paper, write out the 4× table from 1 to 10. Then check against a table. How many did you get right?</div></div>
+          </div>`
+      },
+      {
+        type:'quiz',
+        label:'Knowledge Check',
+        questions:[
+          { q:'What is 3 × 7?', opts:['18','21','24','27'], ans:1 },
+          { q:'What is 6 × 4?', opts:['20','22','24','26'], ans:2 },
+          { q:'In the equation 5 × 8 = 40, what are 5 and 8 called?', opts:['Products','Factors','Multiples','Divisors'], ans:1 },
+          { q:'Which is the same as 6 + 6 + 6?', opts:['3 × 3','6 × 3','3 × 6','Both B and C'], ans:3 },
+        ]
+      }
+    ]
+  },
+  's3a':{
+    title:'The Solar System',
+    subject:'Science', subjectColor:'var(--mint)',
+    steps:[
+      {
+        type:'learn',
+        label:'Our Place in Space',
+        html:`
+          <div class="concept-label">🌌 Introduction</div>
+          <h2 class="lesson-h1">Welcome to the Solar System</h2>
+          <p class="lesson-lead">A solar system is a star with all the objects that orbit around it. Our Sun is the star at the heart of our solar system, and 8 planets (including Earth!) travel around it.</p>
+          <div class="info-grid">
+            <div class="info-card highlight">
+              <div class="ic-top"><span class="ic-icon">☀️</span><span class="ic-title">The Sun</span></div>
+              <p>The Sun is 1.4 million km wide — about 109 times the diameter of Earth. It provides all the heat and light that makes life possible.</p>
+            </div>
+            <div class="info-card">
+              <div class="ic-top"><span class="ic-icon">🔭</span><span class="ic-title">Scale</span></div>
+              <p>If the Sun were the size of a basketball, Earth would be the size of a peppercorn — that's how vast our solar system truly is!</p>
+            </div>
+          </div>
+          <div class="callout did-you-know">
+            <div class="c-icon">🌠</div>
+            <div><div class="c-title">Cosmic Fact</div><div class="c-body">Light from the Sun takes 8 minutes and 20 seconds to reach Earth — and it travels at 300,000 km per second!</div></div>
+          </div>`
+      },
+      {
+        type:'learn',
+        label:'The 8 Planets',
+        html:`
+          <div class="concept-label">🪐 The Planets</div>
+          <h2 class="lesson-h1">Eight Worlds Around the Sun</h2>
+          <p class="lesson-lead">In order from closest to farthest from the Sun. Use the memory trick: <strong>"My Very Educated Mother Just Served Us Nachos"</strong></p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin:1rem 0;">
+            ${[
+              {n:'Mercury',e:'⚫',c:'#9CA3AF',f:'Smallest planet. No atmosphere, extreme temperatures.'},
+              {n:'Venus',e:'🟡',c:'#FCD34D',f:'Hottest planet (460°C) due to thick atmosphere.'},
+              {n:'Earth',e:'🔵',c:'#60A5FA',f:'Our home — the only planet known to have life!'},
+              {n:'Mars',e:'🔴',c:'#F87171',f:'The Red Planet. Has the tallest volcano in the solar system.'},
+              {n:'Jupiter',e:'🟠',c:'#FB923C',f:'Largest planet — 1,300 Earths could fit inside it!'},
+              {n:'Saturn',e:'🪐',c:'#A78BFA',f:'Famous for its stunning rings made of ice and rock.'},
+              {n:'Uranus',e:'🩵',c:'#67E8F9',f:'Rotates on its side! Called the "ice giant".'},
+              {n:'Neptune',e:'🫐',c:'#818CF8',f:'Farthest planet. Has the strongest winds (2,000 km/h)!'},
+            ].map((p,i)=>`
+            <div style="display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:11px 14px;">
+              <div style="font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;color:${p.c};width:22px;text-align:center;">${i+1}</div>
+              <div style="font-size:1.3rem;">${p.e}</div>
+              <div style="flex:1;">
+                <div style="font-weight:700;font-size:.9rem;">${p.n}</div>
+                <div style="font-size:.78rem;color:var(--muted);">${p.f}</div>
+              </div>
+            </div>`).join('')}
+          </div>`
+      },
+      {
+        type:'learn',
+        label:'Gravity & Orbits',
+        html:`
+          <div class="concept-label">🌀 How Orbits Work</div>
+          <h2 class="lesson-h1">Why Don't Planets Fly Away?</h2>
+          <p class="lesson-lead">Gravity is the invisible force that keeps every planet locked in orbit around the Sun. The stronger the gravity, the tighter the orbit.</p>
+          <div class="visual-example">
+            <div class="ve-title">Distance from the Sun (approx.)</div>
+            <div style="display:flex;flex-direction:column;gap:6px;max-width:380px;margin:0 auto;text-align:left;">
+              ${[['Mercury','58M km','#9CA3AF',5],['Earth','150M km','#60A5FA',20],['Mars','228M km','#F87171',30],['Jupiter','778M km','#FB923C',70],['Neptune','4.5B km','#818CF8',100]]
+                .map(([n,d,c,w])=>`<div style="display:flex;align-items:center;gap:8px;"><div style="width:70px;font-size:.75rem;color:var(--muted);text-align:right;">${n}</div><div style="flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;"><div style="height:100%;width:${w}%;background:${c};border-radius:3px;"></div></div><div style="font-size:.7rem;color:var(--muted);min-width:55px;">${d}</div></div>`).join('')}
+            </div>
+          </div>
+          <div class="callout warning">
+            <div class="c-icon">⚠️</div>
+            <div><div class="c-title">Common Misconception</div><div class="c-body">Space is NOT empty! It's full of radiation, particles, dust, and gas. Astronauts need special suits to survive outside a spacecraft.</div></div>
+          </div>`
+      },
+      {
+        type:'quiz',
+        label:'Knowledge Check',
+        questions:[
+          { q:'How many planets are in our Solar System?', opts:['7','8','9','10'], ans:1 },
+          { q:'Which planet is known as the Red Planet?', opts:['Venus','Jupiter','Mars','Mercury'], ans:2 },
+          { q:'What is the largest planet in our Solar System?', opts:['Saturn','Neptune','Earth','Jupiter'], ans:3 },
+          { q:'How long does sunlight take to reach Earth?', opts:['1 minute','4 minutes','8 minutes 20 seconds','24 hours'], ans:2 },
+        ]
+      }
+    ]
+  },
+  'e3a':{
+    title:'Nouns, Verbs & Adjectives',
+    subject:'English', subjectColor:'var(--sky)',
+    steps:[
+      {
+        type:'learn',
+        label:'Parts of Speech',
+        html:`
+          <div class="concept-label">📝 Grammar</div>
+          <h2 class="lesson-h1">The Building Blocks of Language</h2>
+          <p class="lesson-lead">Every word in the English language plays a specific role in a sentence. The three most important roles are nouns, verbs, and adjectives.</p>
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="ic-top"><span class="ic-icon">🧱</span><span class="ic-title" style="color:var(--sky)">Noun</span></div>
+              <p>A noun is a <em>person, place, thing, or idea</em>. Examples: <strong>dog, London, happiness, teacher.</strong></p>
+            </div>
+            <div class="info-card highlight">
+              <div class="ic-top"><span class="ic-icon">⚡</span><span class="ic-title">Verb</span></div>
+              <p>A verb is an <em>action word</em> — it tells us what someone or something does. Examples: <strong>run, think, eat, grow.</strong></p>
+            </div>
+          </div>
+          <div class="callout try-it">
+            <div class="c-icon">🔍</div>
+            <div><div class="c-title">Spot the Noun</div><div class="c-body">In "The cat sat on a mat" — can you find all the nouns? Answer: cat and mat are both nouns!</div></div>
+          </div>`
+      },
+      {
+        type:'learn',
+        label:'Adjectives & Sentences',
+        html:`
+          <div class="concept-label">🎨 Describing Words</div>
+          <h2 class="lesson-h1">Adjectives Make Writing Vivid</h2>
+          <p class="lesson-lead">An adjective <em>describes</em> a noun — it tells us what something looks, feels, sounds, smells, or tastes like. Good writers use strong adjectives.</p>
+          <div class="visual-example">
+            <div class="ve-title">Compare these sentences</div>
+            <div style="display:flex;flex-direction:column;gap:10px;text-align:left;">
+              <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:12px 16px;border-left:3px solid var(--muted);">
+                <div style="font-size:.7rem;color:var(--muted);margin-bottom:4px;">WITHOUT adjective</div>
+                <div style="font-size:.95rem;">The dog barked at the cat.</div>
+              </div>
+              <div style="background:var(--sky-dim);border-radius:10px;padding:12px 16px;border-left:3px solid var(--sky);">
+                <div style="font-size:.7rem;color:var(--sky);margin-bottom:4px;">WITH adjectives</div>
+                <div style="font-size:.95rem;">The <strong style="color:var(--sky)">enormous</strong> dog <strong style="color:var(--coral)">furiously</strong> barked at the <strong style="color:var(--mint)">tiny</strong> cat.</div>
+              </div>
+            </div>
+          </div>
+          <div class="callout remember">
+            <div class="c-icon">💡</div>
+            <div><div class="c-title">Quick Rule</div><div class="c-body">Adjectives usually come BEFORE the noun they describe: a <u>red</u> apple, a <u>loud</u> noise, a <u>beautiful</u> painting.</div></div>
+          </div>`
+      },
+      {
+        type:'learn',
+        label:'Identifying in Sentences',
+        html:`
+          <div class="concept-label">🔎 Identify Them</div>
+          <h2 class="lesson-h1">Spot It in a Real Sentence</h2>
+          <p class="lesson-lead">In every sentence, look for WHO or WHAT (noun), WHAT THEY DO (verb), and HOW THEY'RE DESCRIBED (adjective).</p>
+          <div style="display:flex;flex-direction:column;gap:12px;margin:1rem 0;">
+            <div style="background:var(--surface2);border-radius:14px;padding:14px 18px;border:1px solid var(--border2);">
+              <div style="font-size:1rem;margin-bottom:10px;">"The <span style="color:var(--sky);font-weight:700;background:var(--sky-dim);padding:2px 6px;border-radius:5px;">clever</span> <span style="color:var(--gold);font-weight:700;background:var(--gold-dim);padding:2px 6px;border-radius:5px;">student</span> <span style="color:var(--mint);font-weight:700;background:var(--mint-dim);padding:2px 6px;border-radius:5px;">solved</span> the puzzle."</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:5px;font-size:.75rem;"><div style="width:10px;height:10px;border-radius:3px;background:var(--gold);"></div>Noun: student</div>
+                <div style="display:flex;align-items:center;gap:5px;font-size:.75rem;"><div style="width:10px;height:10px;border-radius:3px;background:var(--mint);"></div>Verb: solved</div>
+                <div style="display:flex;align-items:center;gap:5px;font-size:.75rem;"><div style="width:10px;height:10px;border-radius:3px;background:var(--sky);"></div>Adjective: clever</div>
+              </div>
+            </div>
+          </div>
+          <div class="callout try-it">
+            <div class="c-icon">✏️</div>
+            <div><div class="c-title">Your Turn</div><div class="c-body">Write 3 sentences of your own. Underline the noun in one colour, circle the verb, and box the adjective. How descriptive can you be?</div></div>
+          </div>`
+      },
+      {
+        type:'quiz',
+        label:'Knowledge Check',
+        questions:[
+          { q:'Which word is a noun in: "The happy girl runs fast"?', opts:['happy','runs','girl','fast'], ans:2 },
+          { q:'Which word is a verb in: "A big dog barked loudly"?', opts:['big','dog','barked','loudly'], ans:2 },
+          { q:'What does an adjective describe?', opts:['An action','A noun','Another adjective','A place only'], ans:1 },
+          { q:'Which of these is an adjective?', opts:['Jump','Teacher','Beautiful','Quickly'], ans:2 },
+        ]
+      }
+    ]
+  },
+};
+
+// default lesson content
+function getLessonContent(id){ return LESSON_CONTENT[id] || LESSON_CONTENT['m3a']; }
+
+// ═══ STATE ═══
+let currentGrade=3, currentSubject='math', currentLessonId=null, currentStep=0;
+let quizIdx=0, quizScore=0, quizAnswered=false;
+let totalXP=240;
+function updateXP(n){ totalXP+=n; document.getElementById('nav-xp').textContent=totalXP; document.getElementById('home-xp').textContent=totalXP; }
+
+// ═══ NAVIGATION ═══
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(s=>s.classList.remove('active'));
+  document.querySelector('[data-page='+id+']')?.classList.add('active');
+  if(id==='teacher') buildTeacherTable();
+  if(id==='badges') buildBadges();
+  if(id==='progress') buildSubjectProgress();
+}
+function nav(el,id){
+  document.querySelectorAll('.sb-item').forEach(s=>s.classList.remove('active'));
+  if(el) el.classList.add('active');
+  goPage(id);
+}
+
+// ═══ GRADE SELECT ═══
+function selectGrade(g, el){
+  currentGrade=g;
+  document.querySelectorAll('.grade-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('grade-sidebar-chip').style.display='block';
+  document.getElementById('sb-grade').textContent=g;
+  document.getElementById('subjects-section').style.display='block';
+  buildSubjectGrid();
+  document.getElementById('subjects-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function buildSubjectGrid(){
+  const grid=document.getElementById('subject-grid');
+  grid.innerHTML='';
+  Object.entries(SUBJECTS_DATA).forEach(([key,s],i)=>{
+    const pct=Math.round(s.done/s.lessons*100);
+    const div=document.createElement('div');
+    div.className=`subj-card ${s.cls}`;
+    div.style.animationDelay=(i*.06)+'s';
+    div.innerHTML=`
+      <div class="subj-art" style="background:${s.lightColor};color:${s.color}">${s.icon}</div>
+      <div class="subj-name">${s.name}</div>
+      <div class="subj-count">${s.done}/${s.lessons} lessons done</div>
+      <div class="subj-progress-bar"><div class="subj-progress-fill" style="width:${pct}%;background:${s.color}"></div></div>`;
+    div.onclick=()=>openSubject(key);
+    grid.appendChild(div);
+  });
+}
+
+// ═══ SUBJECT & LESSONS ═══
+function openSubject(key){
+  currentSubject=key;
+  const s=SUBJECTS_DATA[key];
+  document.getElementById('lesson-page-title').innerHTML=`${s.icon} ${s.name} Lessons`;
+  document.getElementById('lnp-icon').style.background=s.lightColor;
+  document.getElementById('lnp-icon').style.color=s.color;
+  document.getElementById('lnp-icon').textContent=s.icon;
+  document.getElementById('lnp-name').textContent=s.name;
+  document.getElementById('lnp-grade').textContent=`Grade ${currentGrade}`;
+  const lessons=(LESSONS[key]&&LESSONS[key][currentGrade])||LESSONS.math[3];
+  buildLessonList(lessons);
+  nav(document.querySelector('[data-page=lessons]'),'lessons');
+}
+
+function buildLessonList(lessons){
+  const list=document.getElementById('lesson-list');
+  list.innerHTML='';
+  lessons.forEach((l,i)=>{
+    const div=document.createElement('div');
+    div.className='l-item'+(l.done?' done':'');
+    div.innerHTML=`
+      <div class="l-num">${l.done?'✓':(i+1)}</div>
+      <div class="l-info">
+        <div class="l-name">${l.title}</div>
+        <div class="l-meta">${l.mins} min · ${l.steps.length} steps</div>
+      </div>
+      <span class="l-tag tag-${l.diff==='easy'?'easy':l.diff==='med'?'med':'hard'}">${l.diff}</span>`;
+    div.onclick=()=>openLesson(l,div);
+    list.appendChild(div);
+  });
+}
+
+// ═══ LESSON VIEWER ═══
+function openLesson(lesson, el){
+  document.querySelectorAll('.l-item').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  currentLessonId=lesson.id;
+  currentStep=0;
+  renderStep();
+}
+
+function renderStep(){
+  const c=getLessonContent(currentLessonId);
+  const step=c.steps[currentStep];
+  const total=c.steps.length;
+  const s=SUBJECTS_DATA[currentSubject];
+
+  if(step.type==='quiz'){
+    quizIdx=0; quizScore=0; quizAnswered=false;
+    renderQuizStep(c,step);
+    return;
+  }
+
+  const stepsHtml=c.steps.map((_,i)=>`<div class="lv-step ${i<currentStep?'done':i===currentStep?'active':''}" onclick="jumpStep(${i})"></div>`).join('');
+
+  document.getElementById('lesson-viewer').innerHTML=`
+    <div class="lv-bar">
+      <div class="lv-breadcrumb">${s.icon} ${s.name} <span>·</span> <span>${c.title}</span></div>
+      <div class="lv-controls">
+        <span style="font-size:.78rem;color:var(--muted);font-weight:500">Step ${currentStep+1} of ${total}</span>
+      </div>
+    </div>
+    <div class="lv-steps">${stepsHtml}</div>
+    <div class="lv-content">
+      <div class="step-label" style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:${s.color};margin-bottom:.8rem;">${step.label}</div>
+      ${step.html}
+    </div>
+    <div class="lv-nav">
+      ${currentStep>0?`<button class="btn btn-ghost btn-sm" onclick="prevStep()">← Back</button>`:`<div></div>`}
+      <button class="btn btn-primary btn-sm" onclick="nextStep()">${currentStep<total-1?'Next Step →':'📝 Take Quiz →'}</button>
+    </div>`;
+}
+
+function renderQuizStep(c, step){
+  quizIdx=0; quizScore=0; quizAnswered=false;
+  showQuizQuestion(c,step);
+}
+
+function showQuizQuestion(c,step){
+  const q=step.questions[quizIdx];
+  const pct=Math.round((quizIdx/step.questions.length)*100);
+  const s=SUBJECTS_DATA[currentSubject];
+  const stepsHtml=c.steps.map((_,i)=>`<div class="lv-step ${i<currentStep?'done':'active'}"></div>`).join('');
+  const letters=['A','B','C','D'];
+
+  document.getElementById('lesson-viewer').innerHTML=`
+    <div class="lv-bar">
+      <div class="lv-breadcrumb">${s.icon} ${s.name} <span>·</span> <span>Quiz</span></div>
+      <div style="font-size:.78rem;color:var(--muted);font-weight:500">${quizIdx+1} / ${step.questions.length}</div>
+    </div>
+    <div class="lv-steps">${stepsHtml}</div>
+    <div class="lv-content quiz-mode">
+      <div class="quiz-progress-text">Question ${quizIdx+1} of ${step.questions.length}</div>
+      <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((o,i)=>`<div class="q-opt" id="opt-${i}" onclick="answerQuiz(${i},${q.ans})"><div class="opt-letter">${letters[i]}</div>${o}</div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>`;
+}
+
+function answerQuiz(chosen, correct){
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const fb=document.getElementById('quiz-feedback');
+  document.querySelectorAll('.q-opt').forEach(o=>o.classList.add('disabled'));
+  if(chosen===correct){
+    document.getElementById('opt-'+chosen).classList.add('correct');
+    fb.className='quiz-feedback show pass';
+    fb.innerHTML='✅ Correct! Well done!';
+    quizScore++;
+    updateXP(10);
+  } else {
+    document.getElementById('opt-'+chosen).classList.add('wrong');
+    document.getElementById('opt-'+correct).classList.add('correct');
+    fb.className='quiz-feedback show fail';
+    fb.innerHTML='❌ Not quite. The green option is correct.';
+  }
+  const c=getLessonContent(currentLessonId);
+  const step=c.steps[currentStep];
+  setTimeout(()=>{
+    quizAnswered=false;
+    if(quizIdx+1<step.questions.length){ quizIdx++; showQuizQuestion(c,step); }
+    else showQuizResult(step.questions.length);
+  },1700);
+}
+
+function showQuizResult(total){
+  const pct=Math.round(quizScore/total*100);
+  const pass=pct>=60;
+  updateXP(pass?20:5);
+  const s=SUBJECTS_DATA[currentSubject];
+  const stepsHtml=getLessonContent(currentLessonId).steps.map((_,i)=>`<div class="lv-step done"></div>`).join('');
+  document.getElementById('lesson-viewer').innerHTML=`
+    <div class="lv-bar">
+      <div class="lv-breadcrumb">${s.icon} ${s.name} <span>·</span> <span>Quiz Complete</span></div>
+    </div>
+    <div class="lv-steps">${stepsHtml}</div>
+    <div class="lv-content">
+      <div class="quiz-result-screen">
+        <span class="qrs-emoji">${pct===100?'🏆':pct>=80?'🌟':pct>=60?'✅':'💪'}</span>
+        <div class="qrs-score" style="color:${pass?'var(--mint)':'var(--coral)'}">${pct}%</div>
+        <div class="qrs-label">${quizScore} out of ${total} correct · ${pass?'Lesson Complete!':'Keep Practicing!'}</div>
+        <div class="qrs-badges">
+          <div class="qrs-badge">⭐ +${pass?20:5} XP earned</div>
+          ${pct===100?'<div class="qrs-badge" style="background:var(--gold-dim);border-color:rgba(255,209,102,0.3);color:var(--gold)">🏆 Perfect Score!</div>':''}
+          ${pass?'<div class="qrs-badge" style="background:var(--mint-dim);border-color:rgba(6,214,160,0.3);color:var(--mint)">✅ Lesson Mastered</div>':''}
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          ${!pass?`<button class="btn btn-secondary" onclick="currentStep=0;renderStep()">🔄 Retry Lesson</button>`:''}
+          <button class="btn btn-primary" onclick="goPage('home')">🚀 Next Lesson</button>
+          <button class="btn btn-ghost" onclick="nav(document.querySelector('[data-page=progress]'),'progress')">📊 View Progress</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function nextStep(){ const c=getLessonContent(currentLessonId); if(currentStep<c.steps.length-1){currentStep++;renderStep();} }
+function prevStep(){ if(currentStep>0){currentStep--;renderStep();} }
+function jumpStep(i){ currentStep=i; renderStep(); }
+
+// ═══ BADGES ═══
+const BADGES=[
+  {icon:'🌟',name:'First Lesson',desc:'Complete your first lesson',earned:true},
+  {icon:'🔢',name:'Math Wizard',desc:'Complete 3 Math lessons',earned:true},
+  {icon:'🚀',name:'Rocket Scholar',desc:'Earn 200 XP',earned:true},
+  {icon:'🏆',name:'Quiz Champion',desc:'Score 100% on any quiz',earned:false},
+  {icon:'📚',name:'Bookworm',desc:'Read 10 lesson pages',earned:true},
+  {icon:'💯',name:'Perfect Score',desc:'100% on 3 quizzes',earned:false},
+  {icon:'🌍',name:'Science Star',desc:'Complete all Science lessons',earned:false},
+  {icon:'🎨',name:'Creative Mind',desc:'Complete an Art lesson',earned:false},
+  {icon:'🔥',name:'7-Day Streak',desc:'Study 7 days in a row',earned:false},
+  {icon:'⚡',name:'Speed Learner',desc:'Complete 3 lessons in one day',earned:false},
+  {icon:'🎵',name:'Harmony',desc:'Complete a Music lesson',earned:false},
+  {icon:'💻',name:'Code Wizard',desc:'Complete all Coding lessons',earned:false},
+];
+function buildBadges(){
+  const g=document.getElementById('badges-grid');
+  g.innerHTML='';
+  BADGES.forEach((b,i)=>{
+    const d=document.createElement('div');
+    d.className=`badge-card ${b.earned?'earned':'locked'}`;
+    d.innerHTML=`<span class="b-icon">${b.icon}</span><div class="b-name">${b.name}</div><div class="b-desc">${b.desc}</div>`;
+    g.appendChild(d);
+  });
+}
+
+// ═══ PROGRESS ═══
+const SPROG=[
+  {name:'Math',icon:'🔢',color:'var(--gold)',done:7,total:12},
+  {name:'Science',icon:'🔬',color:'var(--mint)',done:3,total:8},
+  {name:'English',icon:'📖',color:'var(--sky)',done:5,total:10},
+  {name:'Art',icon:'🎨',color:'var(--rose)',done:0,total:6},
+  {name:'History',icon:'🏛️',color:'var(--orange)',done:2,total:8},
+  {name:'Coding',icon:'💻',color:'var(--coral)',done:1,total:6},
+];
+function buildSubjectProgress(){
+  const c=document.getElementById('subject-prog-list');
+  c.innerHTML=SPROG.map(s=>{
+    const pct=Math.round(s.done/s.total*100);
+    return `<div class="sp-row">
+      <div class="sp-icon">${s.icon}</div>
+      <div class="sp-info">
+        <div class="sp-name">${s.name}</div>
+        <div class="sp-bar-wrap"><div class="sp-bar" style="width:${pct}%;background:${s.color}"></div></div>
+        <div class="sp-stat">${s.done} of ${s.total} lessons complete</div>
+      </div>
+      <div class="sp-pct" style="color:${s.color}">${pct}%</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ TEACHER TABLE ═══
+const STUDENTS=[
+  {name:'Aarav Sharma',g:3,lessons:12,xp:340,status:'Excellent'},
+  {name:'Priya Patel',g:2,lessons:8,xp:210,status:'Active'},
+  {name:'Rohan Mehta',g:5,lessons:19,xp:510,status:'Excellent'},
+  {name:'Zara Ahmed',g:1,lessons:5,xp:120,status:'Active'},
+  {name:'Dev Gupta',g:4,lessons:14,xp:390,status:'Active'},
+  {name:'Sara Singh',g:3,lessons:3,xp:80,status:'Needs Help'},
+  {name:'Arjun Kumar',g:2,lessons:9,xp:260,status:'Active'},
+  {name:'Mia Johnson',g:1,lessons:2,xp:45,status:'New'},
+];
+const ACOLORS=['#FF6B6B','#06D6A0','#118AB2','#C77DFF','#FFD166','#FF9F1C','#FF9EC4','#818CF8'];
+function buildTeacherTable(){
+  const rows=document.getElementById('student-rows');
+  rows.innerHTML=STUDENTS.map((s,i)=>{
+    const initials=s.name.split(' ').map(n=>n[0]).join('');
+    const stCls={Excellent:'st-excellent',Active:'st-active','Needs Help':'st-help',New:'st-new'}[s.status];
+    return `<div class="t-row">
+      <div class="t-name"><div class="t-avatar" style="background:${ACOLORS[i]}22;color:${ACOLORS[i]}">${initials}</div>${s.name}</div>
+      <div class="t-cell">Grade ${s.g}</div>
+      <div class="t-cell">${s.lessons}</div>
+      <div class="t-cell">⭐ ${s.xp}</div>
+      <div class="t-cell"><span class="status-pill ${stCls}">${s.status}</span></div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ DAILY CHALLENGE ═══
+function openChallenge(){
+  const challenge={
+    id:'m3a', title:'Mixed Challenge', subject:'mixed', subjectColor:'var(--gold)',
+    steps:[{
+      type:'quiz', label:'Daily Challenge',
+      questions:[
+        {q:'What is 4 × 7?',opts:['24','28','32','36'],ans:1},
+        {q:'Which planet is closest to the Sun?',opts:['Venus','Earth','Mercury','Mars'],ans:2},
+        {q:'Which word is a verb: "The bright star shines"?',opts:['bright','star','shines','the'],ans:2},
+        {q:'What is 12 × 3?',opts:['36','38','32','34'],ans:0},
+        {q:'How many planets are in our Solar System?',opts:['7','9','8','10'],ans:2},
+      ]
+    }]
+  };
+  LESSON_CONTENT['challenge']=challenge;
+  currentLessonId='challenge';
+  currentSubject='math';
+  currentStep=0;
+  nav(document.querySelector('[data-page=lessons]'),'lessons');
+  document.getElementById('lesson-page-title').innerHTML='⚡ Daily Challenge';
+  document.getElementById('lesson-list').innerHTML='<div style="padding:1rem;color:var(--muted);font-size:.85rem;text-align:center;">Daily Challenge<br>5 mixed questions</div>';
+  document.getElementById('lnp-icon').textContent='⚡';
+  document.getElementById('lnp-name').textContent='Daily Challenge';
+  document.getElementById('lnp-grade').textContent='Mixed Subjects';
+  renderStep();
+}
+
+// ═══ LOADER ═══
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const loader=document.getElementById('loader');
+    loader.style.opacity='0';
+    setTimeout(()=>loader.style.display='none',400);
+  },1300);
+});
+
+// ═══ INIT ═══
+buildBadges();
+buildSubjectProgress();
+buildTeacherTable();
+// pre-select grade 3
+document.querySelector('[data-g="3"]').click();
+</script>
+</body>
+</html>
